@@ -1,0 +1,126 @@
+/* บันทึกหน้าจอ: theme taken from BookShelf (D:\xProjects\BookShelf\site\style.css). Two looks: night (default) and paper.
+   Colours are tokens; nothing else names a colour, except the crop box drawn over the video. */
+@font-face { font-family: "Kanit"; font-weight: 400; font-display: swap; src: url("fonts/kanit-thai-400.woff2") format("woff2"); unicode-range: U+0E01-0E5B, U+200C-200D, U+25CC; }
+@font-face { font-family: "Kanit"; font-weight: 500; font-display: swap; src: url("fonts/kanit-thai-500.woff2") format("woff2"); unicode-range: U+0E01-0E5B, U+200C-200D, U+25CC; }
+@font-face { font-family: "Kanit"; font-weight: 600; font-display: swap; src: url("fonts/kanit-thai-600.woff2") format("woff2"); unicode-range: U+0E01-0E5B, U+200C-200D, U+25CC; }
+@font-face { font-family: "Montserrat"; font-weight: 400 700; font-display: swap; src: url("fonts/montserrat-latin.woff2") format("woff2"); }
+
+:root {
+  --bg: #f3ede2; --card: #fbf7ef; --ink: #2b2621; --read: #453d35; --soft: #6f665b; --faint: #a59b8d;
+  --line: #e2d9c9; --accent: #a8492a; --accent-ink: #fff8ee; --mark: #f4dc93; --mark-ink: #1f1a14;
+  --shade: 40, 25, 10;
+  --ui: "Kanit", "Montserrat", "Leelawadee UI", "Noto Sans Thai", system-ui, sans-serif;
+}
+html[data-theme="night"] {
+  --bg: #161411; --card: #201d19; --ink: #ece4d6; --read: #cfc6b7; --soft: #a69c8d; --faint: #6f675c;
+  --line: #312c26; --accent: #e39361; --accent-ink: #1b1410; --mark: #5e4716; --mark-ink: #fff4d8;
+  --shade: 0, 0, 0;
+}
+
+* { box-sizing: border-box; }
+html, body { margin: 0; min-height: 100%; }
+body { background: var(--bg); color: var(--ink); font-family: var(--ui); font-size: 16px; line-height: 1.5; -webkit-text-size-adjust: 100%; }
+button { font: inherit; color: inherit; background: none; border: 0; padding: 0; cursor: pointer; }
+svg { width: 22px; height: 22px; fill: currentColor; display: block; flex: none; }
+[hidden] { display: none !important; }
+:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; border-radius: 6px; }
+.num { font-family: "Montserrat", var(--ui); font-variant-numeric: tabular-nums; }
+
+/* ---- shared controls (from BookShelf) */
+.ib { width: 44px; height: 44px; display: grid; place-items: center; border-radius: 50%; color: var(--soft); flex: none; }
+.ib:hover { background: rgba(var(--shade), .07); color: var(--ink); }
+.big { display: inline-flex; align-items: center; justify-content: center; gap: 8px; background: var(--accent); color: var(--accent-ink);
+  border-radius: 999px; padding: 12px 22px; font-weight: 500; width: 100%; box-shadow: 0 10px 18px -12px var(--accent); }
+.big.ghost { background: transparent; color: var(--accent); border: 1px solid var(--accent); box-shadow: none; padding: 11px 21px; }
+.big:disabled, .pill:disabled { opacity: .45; cursor: default; box-shadow: none; }
+.pill { display: inline-flex; align-items: center; justify-content: center; gap: 6px; height: 40px; padding: 0 14px; border-radius: 999px;
+  border: 1px solid var(--line); background: var(--bg); color: var(--ink); font-size: 14px; white-space: nowrap; }
+.pill:hover:not(:disabled) { border-color: var(--accent); }
+.pill.warn { color: var(--accent); }
+.pill svg { width: 18px; height: 18px; }
+.seg { display: flex; background: rgba(var(--shade), .07); border-radius: 11px; padding: 3px; }
+.seg button { flex: 1; padding: 8px 6px; border-radius: 8px; color: var(--soft); font-size: 14px; font-family: "Montserrat", var(--ui); font-weight: 600; }
+.seg button.on { background: var(--card); color: var(--ink); box-shadow: 0 1px 3px rgba(var(--shade), .18); }
+label { display: grid; gap: 6px; font-size: 14px; color: var(--soft); }
+input, select { font: inherit; font-size: 15px; color: var(--ink); background: var(--bg); border: 1px solid var(--line);
+  border-radius: 12px; padding: 10px 12px; width: 100%; min-width: 0; }
+input:focus, select:focus { outline: 2px solid var(--accent); outline-offset: 1px; border-color: transparent; }
+select:disabled { opacity: .55; }
+input[type="range"] { padding: 0; border: 0; background: none; accent-color: var(--accent); height: 22px; }
+input[type="range"]:focus { outline: none; }
+input[type="checkbox"] { width: 18px; height: 18px; margin: 0; accent-color: var(--accent); flex: none; }
+.err { margin: 0; min-height: 1.4em; color: var(--accent); font-size: 14px; text-align: center; }
+.card { background: var(--card); border: 1px solid var(--line); border-radius: 18px; padding: 16px 16px 15px; display: grid; gap: 10px; }
+.card h2 { margin: 0; font-size: 15px; font-weight: 600; display: flex; align-items: center; gap: 8px; }
+.card h2 .n { width: 24px; height: 24px; border-radius: 50%; display: grid; place-items: center; font-family: "Montserrat", var(--ui);
+  font-size: 12px; font-weight: 700; color: var(--accent); background: rgba(var(--shade), .08); }
+.note { margin: 0; color: var(--soft); font-size: 13px; line-height: 1.55; overflow-wrap: anywhere; }
+.note b { color: var(--ink); font-weight: 500; }
+.warn-text { margin: 0; color: var(--accent); font-size: 14px; }
+
+/* ---- recorder */
+.app { max-width: 1320px; margin: 0 auto; padding: 22px 20px 40px; }
+.top { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin-bottom: 20px; }
+.top h1 { margin: 0; font-size: 26px; font-weight: 600; letter-spacing: .2px; }
+.top p { margin: 0; color: var(--soft); font-size: 14px; }
+.tools { display: flex; align-items: center; gap: 6px; margin-right: -8px; }
+.recbadge { display: none; align-items: center; gap: 8px; height: 36px; padding: 0 14px; border-radius: 999px;
+  background: var(--accent); color: var(--accent-ink); font-weight: 600; }
+.recbadge.on { display: inline-flex; }
+.recbadge .dot, .live-dot { width: 9px; height: 9px; border-radius: 50%; background: currentColor; animation: blink 1s infinite; }
+.recbadge.paused .dot { animation: none; opacity: .5; }
+@keyframes blink { 50% { opacity: .25; } }
+.layout { display: grid; grid-template-columns: 330px minmax(0, 1fr); gap: 18px; align-items: start; }
+.side { display: grid; gap: 12px; min-width: 0; }
+.line { display: flex; gap: 8px; align-items: center; }
+.line > * { flex: 1; }
+.check { display: flex; align-items: center; gap: 10px; font-size: 15px; color: var(--ink); cursor: pointer; }
+.sub { padding-left: 28px; display: grid; gap: 8px; }
+.meter { height: 6px; background: rgba(var(--shade), .1); border-radius: 3px; overflow: hidden; }
+.meter i { display: block; height: 100%; width: 0; background: var(--accent); transition: width .08s; }
+.rec-actions { display: grid; gap: 8px; }
+.stagecard { padding: 12px; min-height: 360px; align-content: start; }
+.empty { display: grid; place-items: center; text-align: center; color: var(--soft); min-height: 336px; padding: 30px;
+  border: 1px dashed var(--line); border-radius: 12px; line-height: 1.8; }
+.empty .big { width: auto; margin-top: 14px; }
+.empty svg { width: 46px; height: 46px; color: var(--faint); margin: 0 auto 8px; }
+#stage { position: relative; display: none; overflow: hidden; border-radius: 10px; user-select: none; touch-action: none; margin: 0 auto; background: #000; }
+#stage video { display: block; width: 100%; height: 100%; }
+#box { position: absolute; outline: 2px solid #fff; box-shadow: 0 0 0 9999px rgba(0, 0, 0, .55); cursor: move; }
+#box.recording { outline-color: var(--accent); outline-width: 3px; }
+#box .grid { position: absolute; inset: 0; pointer-events: none;
+  background:
+    linear-gradient(to right, transparent 33.1%, rgba(255,255,255,.25) 33.3%, transparent 33.5%, transparent 66.5%, rgba(255,255,255,.25) 66.7%, transparent 66.9%),
+    linear-gradient(to bottom, transparent 33.1%, rgba(255,255,255,.25) 33.3%, transparent 33.5%, transparent 66.5%, rgba(255,255,255,.25) 66.7%, transparent 66.9%); }
+#box .tag { position: absolute; left: 8px; top: 8px; background: rgba(0, 0, 0, .65); color: #fff; padding: 2px 9px; border-radius: 999px;
+  font-size: 12px; font-family: "Montserrat", var(--ui); pointer-events: none; }
+#box .h { position: absolute; width: 16px; height: 16px; background: #fff; border-radius: 50%; box-shadow: 0 1px 4px rgba(0,0,0,.5); }
+#box .h.br { right: -8px; bottom: -8px; cursor: nwse-resize; }
+#box .h.tl { left: -8px; top: -8px; cursor: nwse-resize; }
+#box .h.tr { right: -8px; top: -8px; cursor: nesw-resize; }
+#box .h.bl { left: -8px; bottom: -8px; cursor: nesw-resize; }
+.stagebar { display: flex; align-items: center; justify-content: space-between; gap: 10px; flex-wrap: wrap; }
+.stagebar .line { flex: none; }
+#result { display: none; gap: 12px; }
+#result video { width: 100%; max-height: 52vh; background: #000; border-radius: 10px; }
+#result .line { flex-wrap: wrap; }
+#result .big { width: auto; flex: 1 1 200px; }
+.foot { margin-top: 26px; color: var(--faint); font-size: 12px; text-align: center; }
+
+/* ---- the gate (login page) */
+.gate { min-height: 100vh; min-height: 100dvh; display: grid; place-items: center; padding: 24px 20px; position: relative; }
+.gate > .ib { position: absolute; top: 14px; right: 14px; }
+.gatecard { width: 100%; max-width: 380px; background: var(--card); border: 1px solid var(--line); border-radius: 22px;
+  padding: 28px 24px 22px; box-shadow: 0 30px 50px -34px rgba(var(--shade), .55); display: grid; gap: 14px; }
+.gatecard .emblem { width: 68px; height: 68px; margin: 0 auto 2px; border-radius: 18px; background: var(--accent); color: var(--accent-ink);
+  display: grid; place-items: center; box-shadow: 0 14px 22px -12px var(--accent); }
+.gatecard .emblem svg { width: 34px; height: 34px; }
+.gatecard h1 { margin: 0; font-size: 24px; font-weight: 600; text-align: center; }
+.gatecard > p { margin: -8px 0 2px; color: var(--soft); font-size: 14px; text-align: center; }
+.gatecard .big { margin-top: 4px; }
+.gate .foot { position: absolute; bottom: 14px; left: 0; right: 0; margin: 0; }
+
+@media (max-width: 860px) { .layout { grid-template-columns: minmax(0, 1fr); } }
+.seg.zoom { display: inline-flex; }
+.seg.zoom button { flex: none; min-width: 40px; padding: 6px 8px; font-size: 13px; }
+.seg.zoom button:disabled { opacity: .35; cursor: default; }
