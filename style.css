@@ -69,6 +69,8 @@ input[type="checkbox"] { width: 18px; height: 18px; margin: 0; accent-color: var
 .recbadge.on { display: inline-flex; }
 .recbadge .dot, .live-dot { width: 9px; height: 9px; border-radius: 50%; background: currentColor; animation: blink 1s infinite; }
 .recbadge.paused .dot { animation: none; opacity: .5; }
+.recbadge .frames { font-size: 12px; opacity: .75; white-space: nowrap; }
+.recbadge .frames.bad { opacity: 1; background: #b42318; color: #fff; padding: 2px 8px; border-radius: 999px; }
 @keyframes blink { 50% { opacity: .25; } }
 .layout { display: grid; grid-template-columns: 330px minmax(0, 1fr); gap: 18px; align-items: start; }
 .side { display: grid; gap: 12px; min-width: 0; }
