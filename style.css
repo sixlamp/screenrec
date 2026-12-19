@@ -106,7 +106,7 @@ input[type="checkbox"] { width: 18px; height: 18px; margin: 0; accent-color: var
 #box .h.bl { left: -8px; bottom: -8px; cursor: nesw-resize; }
 .stagebar { display: flex; align-items: center; justify-content: space-between; gap: 10px; flex-wrap: wrap; }
 .stagebar .line { flex: none; }
-#result { display: none; gap: 12px; }
+#result { display: none; flex-direction: column; gap: 12px; }
 #result video { width: 100%; max-height: 52vh; background: #000; border-radius: 10px; }
 #result .line { flex-wrap: wrap; }
 #result .big { width: auto; flex: 1 1 200px; }
